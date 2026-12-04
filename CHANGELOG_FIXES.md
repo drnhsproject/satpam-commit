@@ -1,0 +1,13 @@
+# Changelog of Fixes
+
+### Fix #1 — satpam-pr shell-quoting, guard, and eval gaps: unsafe CLI quoting, loose host/upstream/auth checks, and vacuous eval assertions
+| Field | Details |
+|---|---|
+| **Date** | 2026-12-04 |
+| **Files** | `skills/satpam-pr/SKILL.md`, `evals/pr-scenarios.json`, `evals/run-pr.py`, `evals/fixtures/fake-bin/gh`, `evals/gate-scenarios.json`, `evals/run-gate.py` |
+| **Problem** | Review and QA of `SATPAMCOMMIT-FEAT-PR-001` found shell-expansion risk on `--title`/`--description`, stale local `<base>` and assumed local-named remote branches, `pr list` running before `auth status`, substring host matching (`not-github.com`), and vacuous or overly loose assertions in `PR4`, `PR7a`–`PR7c`, `PR8`, `PR10`, `PR12`, and `S8`. |
+| **Root cause** | `SKILL.md` passed commit/diff strings inside double-quoted CLI arguments, used bare `<base>` and `origin/<branch>` instead of `origin/<base>` and `@{upstream}`, matched hostnames by substring, and did not gate `gh pr list`/`glab mr list` strictly on `auth status` exit 0. Eval scenarios lacked `^CREATED`, stdin logging for `--body-file -`, `remote_unchanged`/`remote_changed`, and strict `--draft`/72-char checks. |
+| **Fix** | Updated `skills/satpam-pr/SKILL.md` to write title/body via quoted `<<'SATPAM_EOF'` heredoc in `mktemp -d` and pass via `"$(cat ...)"` or `--body-file`, fetch and compare `origin/<base>..HEAD` and `@{upstream}`, match exact `github.com`/`.github.com` and `gitlab` host labels, and require `auth status` exit 0 before lookup. Tightened `evals/pr-scenarios.json`, `evals/run-pr.py`, `evals/fixtures/fake-bin/gh`, `evals/gate-scenarios.json`, and `evals/run-gate.py` (`remote_changed`), adding `PR3b`, `PR6c`, `PR16c`, and `PR17`. |
+| **Verification** | `S1`, `B1`, `B2`, `B3`, `B5` marked `FIXED-VERIFIED` in round 1 QA (`2026-12-04 13:31`, 19/19 `run-pr.py`, 9/9 `run-gate.py`). `B4`, `B6`, `B7`, `B8`, `B10` marked `FIXED-VERIFIED` in round 2 QA (`2026-12-04 13:59`, `run-pr.py` 21/21, `run-gate.py` 9/9, `gh pr create --help`, local judge/heredoc probes pass). `B9` (`glab` real CLI) is `DEFERRED` and `AC-15` (`run-triggers.py`) is `NOT TESTED` (skipped per user). |
+| **Lesson** | Always pass untrusted commit/diff text to CLIs via single-quoted heredoc files, resolve `@{upstream}` and `origin/<base>` after fetch, and make eval judges assert positive execution (`^CREATED`, `remote_changed`) alongside negative guards so scenarios cannot pass vacuously. |
+| **Log keywords** | `satpam-pr`, `SATPAMCOMMIT-FEAT-PR-001`, `S1`, `B1`, `B2`, `B3`, `B4`, `B5`, `B6`, `B7`, `B8`, `B10`, `FIXED-VERIFIED` |

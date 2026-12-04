@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased (0.2.0 candidate)
+
+- New skill `satpam-pr` (`skills/satpam-pr/SKILL.md`): prepares a pull request (GitHub, `gh`) or
+  merge request (GitLab, `glab`) after a push. It detects the platform from `origin`, refuses
+  protected branches, detached HEAD, no commits ahead, and unpushed or diverged branches (it never
+  pushes), uses the project's template or the default Summary, Why, How to test, Risk, shows the
+  draft, and creates a draft request only after approval. Spec and plan: ticket
+  SATPAMCOMMIT-FEAT-PR-001 under `.agents/`.
+- `satpam-commit` Step 6 now adds one line suggesting `satpam-pr` after a successful `--push` on a
+  non-protected branch, and nothing after a refused, failed or red-Gate push.
+- Evals: `evals/run-pr.py`, `evals/pr-scenarios.json` and fake CLIs in `evals/fixtures/fake-bin/`
+  (17 scenarios, 17/17 with 1 run and 17/17 at 2/2 in a second run). Gate scenarios S8 and S9
+  added (2/2 each) with a `text_none` check; the other 7 still pass (7/7, 1 run). `run-gate.py`
+  now names its skill, because `find_skill_dir` stops when the repository holds two skills.
+- Not measured: triggering of `satpam-pr` (the one run was cut short by a usage limit), `glab`
+  flags against a real `glab`, and a real GitHub or GitLab request.
+
 ## 0.1.4 — 2026-11-23
 
 - New "Reply style" block in `SKILL.md`: the reply leads with the answer, with no greeting, announcement or recap; complete short sentences; negations, numbers and units are never shortened; warnings and questions to the user keep full wording. Text saved to files still follows the skill's own file rules.

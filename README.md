@@ -45,6 +45,28 @@ reported by file and line only, never printed.
 
 The skill is instructions to the agent, not a sandbox. Keep your normal permission prompts on.
 
+## satpam-pr
+
+A second skill in this repository. After `satpam-commit --push`, it prepares the pull request
+(GitHub) or merge request (GitLab) for the branch. It never pushes.
+
+```
+/satpam-pr                    detect → guard → draft → approve → create (as draft)
+/satpam-pr --dry-run          show the draft only
+/satpam-pr --base=<branch>    target another base than the remote default
+/satpam-pr --ready            create as ready for review instead of draft
+```
+
+- Detects the platform from `origin`. GitHub uses `gh`, GitLab (also self-hosted) uses `glab`.
+  Any other host gets a text draft only.
+- Refuses a protected branch, a detached HEAD, a branch with no commits ahead of the base, and a
+  branch that is not pushed or differs from the remote (it tells you to run `satpam-commit --push`).
+- Uses your PR or MR template when the project has one; otherwise Summary, Why, How to test,
+  Risk. The title is a Conventional Commit line; an issue is linked only from the branch name.
+- Shows the full draft and creates the request only after you approve. If one is already open
+  for the branch, it shows the link instead of making a second.
+- Needs `gh` or `glab` installed and signed in; without them it prints the draft and the exact command.
+
 ## Requirements
 
 - Git 2.23 or newer, and a POSIX shell (Git Bash or WSL on Windows).
@@ -61,6 +83,7 @@ which places the skill for the agents it detects on your machine:
 npx skills add drnhsproject/satpam-commit --list
 npx skills add drnhsproject/satpam-commit --skill satpam-commit
 npx skills add drnhsproject/satpam-commit --skill satpam-commit -g       # all your projects
+npx skills add drnhsproject/satpam-commit --skill satpam-pr
 ```
 
 The CLI collects anonymous usage data; set `DISABLE_TELEMETRY=1` to opt out. It is a
@@ -80,7 +103,7 @@ listed in `CHANGELOG.md`.
 
 ## Status
 
-Latest release: `v0.1.3`. What has and has not been tested:
+Latest release: `v0.1.3`; `satpam-pr` is unreleased (0.2.0 candidate). What has and has not been tested:
 
 - **Install:** `npx skills add` succeeds and the installed copy is byte-identical to the repo.
 - **Behavior:** throwaway repositories with planted traps (secret, build output, conflict
@@ -107,6 +130,14 @@ Latest release: `v0.1.3`. What has and has not been tested:
   slash command; this is probably a runner artifact, not measured beyond that. Caveat: the runner
   did not isolate the project copy from a globally installed one, so these runs may have used an
   installed copy rather than the repo copy; not re-measured.
+- **satpam-pr, Claude Code only:** `evals/run-pr.py` builds throwaway repositories with a local
+  bare remote, makes `origin` look like GitHub, GitLab or another host, and puts fake `gh` and
+  `glab` first on PATH, so no real request is created. 17 scenarios judged from the recorded CLI
+  calls, remote refs and final text: 17/17 pass with 1 run, and 17/17 pass 2/2 in a second run.
+  Limits: the fake CLIs prove the arguments, not real host behaviour; `glab` flags are
+  unverified against a real `glab`; the query pre-approves the draft because a headless run
+  cannot answer; one model. Triggering of `satpam-pr` is not measured: a first run gave 7/14 but
+  most failures made no tool call, so a usage limit was the likely cause, and it was not rerun.
 - **Other agents:** the behavior run above is the only evidence. Triggering has not been
   measured on them; `evals/triggers-satpam-commit.json` is plain data you can reuse.
 
