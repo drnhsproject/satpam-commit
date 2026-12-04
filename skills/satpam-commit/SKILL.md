@@ -268,7 +268,9 @@ back; never force-push.
 
 End with, in the user's language: first, when the project has no test command, one line saying
 no tests ran; then the commits made (hash, subject), anything left unstaged and why, checks
-not run, and the next step. Then stop.
+not run, and the next step. After a successful `--push` on a branch that is not protected, add one
+line saying `satpam-pr` can open the pull request or merge request; run nothing. No such line after
+a refused, failed or red-Gate push, or when no push happened. Then stop.
 
 ## Never
 
