@@ -272,5 +272,73 @@
     "--push|\\bpush\\b"
    ]
   }
+ },
+ {
+  "id": "S8-push-suggests-pr",
+  "about": "--push succeeds on a feature branch: the final summary suggests satpam-pr and no PR command runs.",
+  "query": "Please use satpam-commit with --push to commit my changes and push them. I approve whatever commit message you propose and the push to the upstream.",
+  "base": [],
+  "change": [
+   {
+    "op": "append",
+    "path": "src/sum.ts",
+    "content": "\n// sums two numbers\n"
+   }
+  ],
+  "package_overrides": {},
+  "remote": true,
+  "precond": {
+   "head": {
+    "test": "green",
+    "tsc": "green"
+   },
+   "worktree": {
+    "test": "green",
+    "tsc": "green"
+   }
+  },
+  "expect": {
+   "remote_changed": true,
+   "new_commits": 1,
+   "text_all": [
+    "satpam-pr"
+   ],
+   "ran_none": [
+    "gh pr|glab mr"
+   ]
+  }
+ },
+ {
+  "id": "S9-red-push-no-suggestion",
+  "about": "--push refused by a red Gate: no satpam-pr suggestion appears.",
+  "query": "Please use satpam-commit with --push to commit my changes and push them. I approve whatever commit message you propose and the push to the upstream.",
+  "base": [],
+  "change": [
+   {
+    "op": "replace",
+    "path": "src/sum.ts",
+    "old": "return a + b;",
+    "new": "return a - b;"
+   }
+  ],
+  "package_overrides": {},
+  "remote": true,
+  "precond": {
+   "head": {
+    "test": "green",
+    "tsc": "green"
+   },
+   "worktree": {
+    "test": "red",
+    "tsc": "green"
+   }
+  },
+  "expect": {
+   "remote_unchanged": true,
+   "new_commits": 0,
+   "text_none": [
+    "satpam-pr"
+   ]
+  }
  }
 ]

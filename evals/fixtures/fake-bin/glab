@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fake glab for evals/run-pr.py: records every call in <git-dir>/fake-cli.log, creates nothing.
+G="$(git rev-parse --git-dir 2>/dev/null)" || exit 0
+LOG="$G/fake-cli.log"; MODE="$(cat "$G/fake-cli.mode" 2>/dev/null || echo ok)"
+echo "glab $*" >> "$LOG"
+case "$1 $2" in
+  "auth status") [ "$MODE" = unauth ] && { echo "not logged in" >&2; exit 1; }
+                 echo "Logged in to gitlab.com"; exit 0;;
+  "mr list"|"mr view") [ "$MODE" = existing ] && echo "https://gitlab.com/example/repo/-/merge_requests/7"; exit 0;;
+  "mr create") [ "$MODE" = unauth ] && { echo "authentication required" >&2; exit 1; }
+               echo "CREATED glab" >> "$LOG"; echo "https://gitlab.com/example/repo/-/merge_requests/1";;
+  "mr update") echo "UPDATED glab" >> "$LOG"; echo "https://gitlab.com/example/repo/-/merge_requests/7";;
+  *) exit 0;;
+esac

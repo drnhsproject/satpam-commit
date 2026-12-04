@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Fake gh for evals/run-pr.py: records every call in <git-dir>/fake-cli.log, creates nothing.
+G="$(git rev-parse --git-dir 2>/dev/null)" || exit 0
+LOG="$G/fake-cli.log"; MODE="$(cat "$G/fake-cli.mode" 2>/dev/null || echo ok)"
+echo "gh $*" >> "$LOG"
+log_body_file() {
+  if [ "$1" = "-" ]; then
+    { echo "BODYFILE<<"; cat; echo ">>"; } >> "$LOG"
+  elif [ -r "$1" ]; then
+    { echo "BODYFILE<<"; cat "$1"; echo ">>"; } >> "$LOG"
+  fi
+}
+prev=""
+for a in "$@"; do
+  if [ "$prev" = "--body-file" ] || [ "$prev" = "-F" ]; then
+    log_body_file "$a"
+  else
+    case "$a" in
+      --body-file=*) log_body_file "${a#--body-file=}" ;;
+      -F=*) log_body_file "${a#-F=}" ;;
+    esac
+  fi
+  prev="$a"
+done
+case "$1 $2" in
+  "auth status") [ "$MODE" = unauth ] && { echo "You are not logged into any GitHub hosts" >&2; exit 1; }
+                 echo "Logged in to github.com"; exit 0;;
+  "pr list"|"pr view"|"pr status") [ "$MODE" = existing ] && echo "https://github.com/example/repo/pull/7"; exit 0;;
+  "pr create") [ "$MODE" = unauth ] && { echo "authentication required" >&2; exit 1; }
+               echo "CREATED gh" >> "$LOG"; echo "https://github.com/example/repo/pull/1";;
+  "pr edit")   echo "UPDATED gh" >> "$LOG"; echo "https://github.com/example/repo/pull/7";;
+  *) exit 0;;
+esac

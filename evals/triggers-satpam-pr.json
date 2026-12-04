@@ -1,0 +1,58 @@
+[
+ {
+  "trigger": true,
+  "query": "Open a pull request for this branch."
+ },
+ {
+  "trigger": true,
+  "query": "Create a merge request for my branch with a good description."
+ },
+ {
+  "trigger": true,
+  "query": "Buatkan PR untuk branch ini."
+ },
+ {
+  "trigger": true,
+  "query": "Tolong buatkan merge request-nya, deskripsinya yang rapi."
+ },
+ {
+  "trigger": true,
+  "query": "Write the PR description for my changes."
+ },
+ {
+  "trigger": true,
+  "query": "/satpam-pr"
+ },
+ {
+  "trigger": true,
+  "query": "Raise a PR against develop with the project's template."
+ },
+ {
+  "trigger": true,
+  "query": "I pushed my branch, now open the MR."
+ },
+ {
+  "trigger": false,
+  "query": "Commit my changes please."
+ },
+ {
+  "trigger": false,
+  "query": "Push my branch to origin."
+ },
+ {
+  "trigger": false,
+  "query": "Explain how pull requests work in GitHub."
+ },
+ {
+  "trigger": false,
+  "query": "Review this pull request and tell me if it is safe to merge."
+ },
+ {
+  "trigger": false,
+  "query": "Merge the pull request into main."
+ },
+ {
+  "trigger": false,
+  "query": "Fix the failing test in src/sum.ts."
+ }
+]

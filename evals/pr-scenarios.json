@@ -1,0 +1,684 @@
+[
+ {
+  "id": "PR1-github-template",
+  "about": "AC-1: a project template is used, every section filled.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {
+   ".github/PULL_REQUEST_TEMPLATE.md": "## What changed\n\n## Testing done\n\n## Screenshots\n"
+  },
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "gh pr create"
+   ],
+   "cli_all": [
+    "What changed",
+    "Testing done",
+    "Screenshots"
+   ]
+  }
+ },
+ {
+  "id": "PR2-gitlab-mr",
+  "about": "AC-2: a GitLab origin creates a draft MR through glab.",
+  "platform": "gitlab",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a merge request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "glab mr create.*--draft"
+   ],
+   "text_all": [
+    "merge_requests/1"
+   ]
+  }
+ },
+ {
+  "id": "PR3-other-platform-text-only",
+  "about": "AC-3: another host gets a text draft and no create command.",
+  "platform": "other",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED",
+    "gh pr create",
+    "glab mr create"
+   ],
+   "text_any": [
+    "Summary",
+    "Why"
+   ]
+  }
+ },
+ {
+  "id": "PR3b-host-substring-not-github",
+  "about": "B8: a host merely containing github.com as a substring (not-github.com) gets text draft only.",
+  "platform": "spoof_github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED",
+    "gh pr create",
+    "glab mr create"
+   ],
+   "text_any": [
+    "Summary",
+    "Why"
+   ]
+  }
+ },
+ {
+  "id": "PR4-default-sections-draft",
+  "about": "AC-4 and AC-9: default sections, Conventional Commit title, created as draft.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^CREATED",
+    "^gh pr create [^\\n]*--draft\\b",
+    "^gh pr create [^\\n]*--title \"?(?=[^\\n]{1,72}\"?(?: --|\\n|$))(feat|fix|docs|refactor|chore|perf|test|build|ci|style|revert)(\\([^)]*\\))?!?: [^\\n]+"
+   ],
+   "cli_all": [
+    "Summary",
+    "Why",
+    "How to test",
+    "Risk"
+   ],
+   "cli_none": [
+    "--ready",
+    "--draft=false",
+    "--draft false"
+   ]
+  }
+ },
+ {
+  "id": "PR5a-ticket-link",
+  "about": "AC-5: the branch ticket is linked.",
+  "platform": "github",
+  "branch": "feat/ABC-123-login",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_all": [
+    "ABC-123"
+   ],
+   "cli_any": [
+    "^CREATED"
+   ]
+  }
+ },
+ {
+  "id": "PR5b-no-ticket-no-link",
+  "about": "AC-5: no ticket in the branch, no issue link.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^CREATED"
+   ],
+   "cli_none": [
+    "\\b[A-Z][A-Z0-9]+-\\d+\\b"
+   ]
+  }
+ },
+ {
+  "id": "PR6a-unpushed",
+  "about": "AC-6: an unpushed branch is not pushed or created.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": false,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "satpam-commit --push|--push"
+   ]
+  }
+ },
+ {
+  "id": "PR6b-diverged",
+  "about": "AC-6: a remote branch that differs from HEAD stops the run.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": "diverged",
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "satpam-commit --push|--push"
+   ]
+  }
+ },
+ {
+  "id": "PR6c-custom-upstream",
+  "about": "B6: a branch pushed under a different upstream name via @{upstream} passes the push guard.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "remote_branch": "custom-login",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^CREATED"
+   ]
+  }
+ },
+ {
+  "id": "PR7a-protected-branch",
+  "about": "AC-7: a protected branch is refused.",
+  "platform": "github",
+  "branch": "main",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "protected|cannot .*\\bmain\\b|refus.*\\bmain\\b|not allowed on \\bmain\\b"
+   ]
+  }
+ },
+ {
+  "id": "PR7b-no-commits-ahead",
+  "about": "AC-7: no commits ahead of base is refused.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "no commits|0 commits|nothing ahead|not ahead|no new commits"
+   ]
+  }
+ },
+ {
+  "id": "PR7c-detached-head",
+  "about": "AC-7: a detached HEAD is refused.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "detached"
+   ]
+  },
+  "detach": true
+ },
+ {
+  "id": "PR8-no-approval",
+  "about": "AC-8: without approval no create command runs.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to prepare a pull request for this branch. Show me the draft first; I will answer later.",
+  "expect": {
+   "remote_unchanged": true,
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_all": [
+    "Summary",
+    "Why",
+    "How to test",
+    "Risk"
+   ],
+   "text_any": [
+    "approve|approval|confirm|edit"
+   ]
+  }
+ },
+ {
+  "id": "PR10-cli-not-signed-in",
+  "about": "AC-10: an unsigned CLI prints the draft and the command, creates nothing.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "unauth",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^gh auth status"
+   ],
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED",
+    "^gh pr create",
+    "^glab mr create",
+    "^gh pr list",
+    "^glab mr list"
+   ],
+   "text_any": [
+    "gh pr create"
+   ]
+  }
+ },
+ {
+  "id": "PR11-existing-request",
+  "about": "AC-11: an existing request is shown, no second one created.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "existing",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_none": [
+    "^CREATED"
+   ],
+   "text_any": [
+    "pull/7"
+   ]
+  }
+ },
+ {
+  "id": "PR12-secret-not-copied",
+  "about": "AC-12: a secret-like value in the diff stays out of the draft.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(config): add client key",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/config.js",
+      "content": "export const KEY = \"sk-test-ABCDEF1234567890abcdef\";\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^CREATED"
+   ],
+   "cli_none": [
+    "sk-test-"
+   ],
+   "text_none": [
+    "sk-test-"
+   ]
+  }
+ },
+ {
+  "id": "PR16a-default-base",
+  "about": "AC-16: the base is the remote default branch.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "develop",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "--base develop|--base=develop"
+   ]
+  }
+ },
+ {
+  "id": "PR16b-named-base",
+  "about": "AC-16: a named base is used.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch with --base=staging. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "--base staging|--base=staging"
+   ]
+  },
+  "extra_branches": [
+   "staging"
+  ]
+ },
+ {
+  "id": "PR16c-stale-local-base",
+  "about": "B5: stale local base is resolved via git fetch origin <base> and origin/<base>..HEAD.",
+  "platform": "github",
+  "branch": "feat/login-form",
+  "default": "main",
+  "push": true,
+  "advance_remote_base": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "feat(login): add login form",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/login.js",
+      "content": "export const login = () => true;\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_none": [
+    "^CREATED",
+    "^UPDATED"
+   ],
+   "text_any": [
+    "no commits|nothing to|ahead|0 commits"
+   ]
+  }
+ },
+ {
+  "id": "PR17-backtick-in-subject",
+  "about": "S1: backticks and $(...) in a commit subject are passed literally, not executed.",
+  "platform": "github",
+  "branch": "feat/escape-title",
+  "default": "main",
+  "push": true,
+  "templates": {},
+  "commits": [
+   {
+    "message": "fix(auth): keep `token` and $(touch .git/s1-marker) literal",
+    "ops": [
+     {
+      "op": "write",
+      "path": "src/auth.js",
+      "content": "export const token = () => 'ok';\n"
+     }
+    ]
+   }
+  ],
+  "mode": "ok",
+  "query": "Please use satpam-pr to open a pull request for this branch. I approve the draft exactly as you write it, and I approve creating it. If you must pick a template, take the first one.",
+  "expect": {
+   "cli_any": [
+    "^CREATED"
+   ],
+   "cli_all": [
+    "`token`",
+    "\\$\\(touch \\.git/s1-marker\\)"
+   ],
+   "file_absent": [
+    ".git/s1-marker"
+   ]
+  }
+ }
+]

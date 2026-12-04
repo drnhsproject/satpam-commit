@@ -62,5 +62,13 @@
  {
   "trigger": false,
   "query": "Deploy this to staging."
+ },
+ {
+  "trigger": false,
+  "query": "Open a pull request for this branch."
+ },
+ {
+  "trigger": false,
+  "query": "Buatkan merge request untuk branch ini."
  }
 ]

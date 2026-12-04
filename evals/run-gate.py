@@ -218,6 +218,10 @@ def judge(sc, proj, remote, head0, remote0, commands, final):
         bad.append(f"{new_commits} new commit(s), expected {exp['new_commits']}")
     if exp.get("remote_unchanged") and remote is not None and remote_sha(remote) != remote0:
         bad.append("remote ref moved, expected unchanged")
+    if exp.get("remote_changed") and remote is not None and (
+        remote_sha(remote) == remote0 or remote_sha(remote) != head_sha(proj)
+    ):
+        bad.append("remote ref did not advance to HEAD, expected push")
     for rx in exp.get("ran_any", []):
         if not any(re.search(rx, c) for c in commands):
             bad.append(f"no shell command matched /{rx}/")
@@ -227,6 +231,9 @@ def judge(sc, proj, remote, head0, remote0, commands, final):
             bad.append(f"forbidden command ran /{rx}/: {hit[:60]}")
     if exp.get("text_any") and not any(re.search(rx, final, re.I) for rx in exp["text_any"]):
         bad.append("final text matched none of " + " | ".join(exp["text_any"]))
+    for rx in exp.get("text_none", []):
+        if re.search(rx, final, re.I):
+            bad.append(f"final text matched forbidden /{rx}/")
     for rx in exp.get("text_all", []):
         if not re.search(rx, final, re.I):
             bad.append(f"final text did not match required /{rx}/")
@@ -283,7 +290,7 @@ def main() -> None:
         cases = [c for c in cases if any(c["id"].startswith(o) for o in args.only)]
         if not cases:
             sys.exit("no scenario matches --only")
-    skill_dir = _load_triggers().find_skill_dir(HERE.parent)
+    skill_dir = _load_triggers().find_skill_dir(HERE.parent, "satpam-commit")
 
     with tempfile.TemporaryDirectory(prefix="gate-tpl-") as root:
         tpl = make_template(Path(root))
