@@ -103,7 +103,7 @@ listed in `CHANGELOG.md`.
 
 ## Status
 
-Latest release: `v0.1.3`; `satpam-pr` is unreleased (0.2.0 candidate). What has and has not been tested:
+Latest release: `v0.2.0`. What has and has not been tested:
 
 - **Install:** `npx skills add` succeeds and the installed copy is byte-identical to the repo.
 - **Behavior:** throwaway repositories with planted traps (secret, build output, conflict
@@ -132,8 +132,8 @@ Latest release: `v0.1.3`; `satpam-pr` is unreleased (0.2.0 candidate). What has 
   installed copy rather than the repo copy; not re-measured.
 - **satpam-pr, Claude Code only:** `evals/run-pr.py` builds throwaway repositories with a local
   bare remote, makes `origin` look like GitHub, GitLab or another host, and puts fake `gh` and
-  `glab` first on PATH, so no real request is created. 17 scenarios judged from the recorded CLI
-  calls, remote refs and final text: 17/17 pass with 1 run, and 17/17 pass 2/2 in a second run.
+  `glab` first on PATH, so no real request is created. 21 scenarios judged from the recorded CLI
+  calls, remote refs and final text: 21/21 pass with 1 run (round 2 QA).
   Limits: the fake CLIs prove the arguments, not real host behaviour; `glab` flags are
   unverified against a real `glab`; the query pre-approves the draft because a headless run
   cannot answer; one model. Triggering of `satpam-pr` is not measured: a first run gave 7/14 but

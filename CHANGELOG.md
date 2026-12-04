@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.0 candidate)
+## 0.2.0 — 2026-12-04
 
 - New skill `satpam-pr` (`skills/satpam-pr/SKILL.md`): prepares a pull request (GitHub, `gh`) or
   merge request (GitLab, `glab`) after a push. It detects the platform from `origin`, refuses
@@ -11,7 +11,7 @@
 - `satpam-commit` Step 6 now adds one line suggesting `satpam-pr` after a successful `--push` on a
   non-protected branch, and nothing after a refused, failed or red-Gate push.
 - Evals: `evals/run-pr.py`, `evals/pr-scenarios.json` and fake CLIs in `evals/fixtures/fake-bin/`
-  (17 scenarios, 17/17 with 1 run and 17/17 at 2/2 in a second run). Gate scenarios S8 and S9
+  (21 scenarios, 21/21 pass with 1 run after round 2 QA; 17/17 and 17/17 at 2/2 on initial build). Gate scenarios S8 and S9
   added (2/2 each) with a `text_none` check; the other 7 still pass (7/7, 1 run). `run-gate.py`
   now names its skill, because `find_skill_dir` stops when the repository holds two skills.
 - Not measured: triggering of `satpam-pr` (the one run was cut short by a usage limit), `glab`
